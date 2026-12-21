@@ -13,7 +13,7 @@ permissions:
 jobs:
   zizmor:
     name: 'Zizmor'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     permissions:
       contents: read
       security-events: write

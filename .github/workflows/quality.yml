@@ -13,7 +13,7 @@ permissions:
 jobs:
   commitlint:
     name: 'Commitlint'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Check out
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -22,14 +22,14 @@ jobs:
           persist-credentials: false
 
       - name: Install
-        uses: $/.github/composite-actions/install
+        uses: ./.github/composite-actions/install
 
       - name: Run commitlint check
         run: pnpm commitlint -f "${{ github.event.pull_request.base.sha || github.event.before }}"
 
   eslint:
     name: 'ESLint'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Check out
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -37,14 +37,14 @@ jobs:
           persist-credentials: false
 
       - name: Install
-        uses: $/.github/composite-actions/install
+        uses: ./.github/composite-actions/install
 
       - name: Run ESLint check
         run: pnpm lint
 
   prettier:
     name: 'Prettier'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Check out
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -52,14 +52,14 @@ jobs:
           persist-credentials: false
 
       - name: Install
-        uses: $/.github/composite-actions/install
+        uses: ./.github/composite-actions/install
 
       - name: Run Prettier check
         run: pnpm format:check
 
   verify:
     name: 'Verify'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Check out
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -67,7 +67,7 @@ jobs:
           persist-credentials: false
 
       - name: Install
-        uses: $/.github/composite-actions/install
+        uses: ./.github/composite-actions/install
 
       - name: Run typecheck
         run: pnpm typecheck
