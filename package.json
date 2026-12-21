@@ -1,6 +1,6 @@
 {
   "name": "@khulnasoft/style-guide",
-  "version": "6.4.0",
+  "version": "7.0.0",
   "description": "KhulnaSoft Engineering Style Guide (ESLint, Prettier, TypeScript base configs)",
   "keywords": [
     "eslint-config",
