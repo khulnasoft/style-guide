@@ -8,18 +8,24 @@ on:
         required: true
         type: boolean
 
+permissions:
+  contents: read
+
 jobs:
   release:
     if: ${{ inputs.acknowledge }}
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        # zizmor: ignore[artipacked] -- credentials must stay persisted for `git push` below
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           ref: 'main'
-          token: ${{ secrets.RELEASE_BOT_PAT }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Merge canary into main
         run: |

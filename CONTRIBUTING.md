@@ -36,7 +36,7 @@ This results in less major version changes than if every commit was merged to
 
 ## Commits and release versioning
 
-This repository uses [Standard Release](https://semantic-release.gitbook.io/semantic-release/)
+This repository uses [Semantic Release](https://semantic-release.gitbook.io/semantic-release/)
 to automate releases - included versioning and release note generation.
 
 Commit standards are based on [`@commitlint/config-conventional`](https://github.com/conventional-changelog/commitlint/blob/master/%40commitlint/config-conventional).
@@ -61,7 +61,7 @@ are documented here:
 By default, commits with the `feat` type will cause a minor version bump, and
 commits with the `fix` or `perf` type will cause a patch version bump.
 
-If your commit is a breaking change, which will create new major release, you
+If your commit is a breaking change, which will create a new major release, you
 should add a footer with `BREAKING CHANGE: [message]`
 
 ```

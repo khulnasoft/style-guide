@@ -71,6 +71,10 @@ To use the shared Prettier config, set the following in `package.json`.
 
 This ESLint config is designed to be composable.
 
+All configs are also exposed programmatically via
+`@khulnasoft/style-guide/eslint`, e.g.
+`require('@khulnasoft/style-guide/eslint').react`.
+
 The following base configs are available. You can use one or both of these
 configs, but they should always be first in `extends`:
 
@@ -89,6 +93,10 @@ The following additional configs are available:
 - `@khulnasoft/style-guide/eslint/react`
 - `@khulnasoft/style-guide/eslint/typescript` (requires `typescript` to be installed and [additional configuration](#configuring-eslint-for-typescript))
 - `@khulnasoft/style-guide/eslint/vitest`
+
+The React config also enables `eslint-plugin-react-security`'s recommended
+rules, which flag `ref` props, `javascript:` URLs, `ReactDOM.findDOMNode()`,
+and `dangerouslySetInnerHTML`.
 
 > You'll need to use `require.resolve` to provide ESLint with absolute paths,
 > due to an issue around ESLint config resolution (see
@@ -203,13 +211,21 @@ module.exports = {
 
 ## TypeScript
 
-This style guide provides multiple TypeScript configs. These configs correlate to the LTS Node.js versions, providing the appropriate `lib`, `module`, `target`, and `moduleResolution` settings for each version. The following configs are available:
+This style guide provides multiple TypeScript configs. These configs correspond to the LTS Node.js versions, providing the appropriate `lib`, `module`, `target`, and `moduleResolution` settings for each version. The following configs are available:
 
 | Node.js Version | TypeScript Config                           |
 | --------------- | ------------------------------------------- |
 | v16             | `@khulnasoft/style-guide/typescript/node16` |
 | v18             | `@khulnasoft/style-guide/typescript/node18` |
 | v20             | `@khulnasoft/style-guide/typescript/node20` |
+
+The following framework configs are also available:
+
+| Framework | TypeScript Config                          |
+| --------- | ------------------------------------------ |
+| React     | `@khulnasoft/style-guide/typescript/react` |
+| Vite      | `@khulnasoft/style-guide/typescript/vite`  |
+| Next.js   | `@khulnasoft/style-guide/typescript/next`  |
 
 To use the shared TypeScript config, set the following in `tsconfig.json`.
 
@@ -220,3 +236,39 @@ To use the shared TypeScript config, set the following in `tsconfig.json`.
 ```
 
 The base TypeScript config is also available as [`@khulnasoft/style-guide/typescript`](./typescript/tsconfig.base.json) which only specifies a set of general rules. You should inherit from this file when setting custom `lib`, `module`, `target`, and `moduleResolution` settings.
+
+## Testing strategy
+
+This repository tests the quality tooling itself, not only the applications
+that consume it. The following cases are covered by the checks in
+`package.json`:
+
+| Test                     | Expected result    | Verified by      |
+| ------------------------ | ------------------ | ---------------- |
+| Valid TypeScript fixture | Pass               | `pnpm typecheck` |
+| Unused variable          | Fail               | `pnpm test`      |
+| Explicit unsafe `any`    | Fail               | `pnpm test`      |
+| Floating promise         | Fail               | `pnpm test`      |
+| Missing return           | Fail               | `pnpm test`      |
+| Invalid type assertion   | Fail               | `pnpm typecheck` |
+| Missing invariant        | Fail               | `pnpm test`      |
+| Invalid import boundary  | Fail               | `pnpm test`      |
+| Circular dependency      | Fail               | `pnpm test`      |
+| React security issue     | Fail               | `pnpm test`      |
+| Formatting violation     | Fail               | `pnpm test`      |
+| Valid assertion          | Pass               | `pnpm test`      |
+| Failed assertion         | Expected exception | `pnpm test`      |
+
+- `pnpm typecheck` compiles a fixture (`scripts/fixtures/typecheck.ts`)
+  against every published `tsconfig`, so a broken `extends` chain or invalid
+  compiler option fails the build. Fixtures in
+  `scripts/fixtures/typecheck-failures/` must fail compilation (e.g. an
+  impossible type assertion).
+- `pnpm test` verifies the package contract (`scripts/verify-package.js`)
+  and runs fixture-based rule checks (`scripts/verify-fixtures.js`): files in
+  `scripts/fixtures/eslint/` are linted with the shipped ESLint configs and
+  must report the expected ruleIds, `valid.ts` must lint cleanly, and
+  `formatting-violation.js` must fail `prettier --check`.
+- `pnpm lint` and `pnpm format:check` dogfood the ESLint and Prettier configs
+  against this repository's own source. The fixtures directory is excluded
+  from both, since its contents intentionally violate the configs.

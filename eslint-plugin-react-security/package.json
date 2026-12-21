@@ -1,0 +1,33 @@
+{
+  "name": "eslint-plugin-react-security",
+  "version": "1.0.0",
+  "description": "ESLint plugin with rules for finding security issues in React projects",
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "react",
+    "security"
+  ],
+  "homepage": "https://github.com/khulnasoft/style-guide#readme",
+  "license": "MPL-2.0",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "rules",
+    "docs",
+    "tests"
+  ],
+  "scripts": {
+    "test": "node --test tests/lib/rules/*.test.js"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=8.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

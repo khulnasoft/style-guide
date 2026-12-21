@@ -13,5 +13,5 @@ module.exports = {
   // Re-export individual configurations for convenience
   eslint: require('./eslint'),
   prettier: require('./prettier'),
-  typescript: require('./typescript'),
+  typescript: require('./typescript/tsconfig.base.json'),
 };
